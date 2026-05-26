@@ -52,3 +52,7 @@
 - HTML5
 - CSS3（Transform、Media Queries）
 - 原生 JavaScript（无框架依赖）
+
+# 截图
+
+![截图](截图.jpg)
