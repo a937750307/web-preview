@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width" name="viewport">
+    <title>网站缩略图生成</title>
+    <meta name="keywords" content="网站缩略图，在线生成缩略图，多设备网站缩略图，生成缩略图"/>
+    <meta name="description" content="网站缩略图在线生成工具站（ShrinkTheWeb，简称STW）是一个强大实用的免费网站缩略图在线生成服务站，它能够在短短的几秒钟内，透过您所输入的网址请求，产生该网站或网页的缩图。"/>
+    <link href="./css/ami.css?v=23022013" rel="stylesheet">
+    <!--[if IE 8]>
+    <style>
+        .desktop iframe { -ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.3181, M12=0, M21=0, M22=0.3181, SizingMethod='auto expand')"; }
+        .laptop iframe { -ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.277, M12=0, M21=0, M22=0.277, SizingMethod='auto expand')"; }
+        .tablet iframe { -ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.234, M12=0, M21=0, M22=0.234, SizingMethod='auto expand')"; }
+        .mobile iframe { -ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.219, M12=0, M21=0, M22=0.219, SizingMethod='auto expand')"; }
+    </style>
+    <![endif]-->
+    <!--[if lte IE 7]>
+    <style>
+        .desktop iframe { filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.3181, M12=0, M21=0, M22=0.3181, SizingMethod='auto expand'); }
+        .laptop iframe { filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.277, M12=0, M21=0, M22=0.277, SizingMethod='auto expand'); }
+        .tablet iframe { filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.234, M12=0, M21=0, M22=0.234, SizingMethod='auto expand'); }
+        .mobile iframe { filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.219, M12=0, M21=0, M22=0.219, SizingMethod='auto expand'); }
+    </style>
+    <![endif]-->
+    <style>
+        .tips {
+            margin-bottom: 10px;
+            padding: 12px 16px;
+            background: rgba(0,0,0,0.05);
+            border-radius: 6px;
+            font-size: 15px;
+            color: #666;
+            line-height: 1.8;
+            text-align: center;
+        }
+    </style>
+<base target="_blank">
+</head>
+<body class="ami">
+<div class="wrapper">
+    <section class="display">
+        <div class="mobile ui-draggable">
+            <div class="trim">
+                <iframe src="" id="mobile"></iframe>
+            </div>
+        </div>
+        <div class="tablet ui-draggable">
+            <div class="trim">
+                <iframe src="" id="tablet"></iframe>
+            </div>
+        </div>
+        <div class="laptop ui-draggable">
+            <div class="trim">
+                <iframe src="" id="laptop"></iframe>
+            </div>
+        </div>
+        <div class="desktop ui-draggable">
+            <div class="trim">
+                <iframe src="" id="desktop"></iframe>
+            </div>
+        </div>
+    </section>
+</div>
+
+<section class="url">
+    <div class="ad"></div>
+    <h1></h1>
+    <div class="tips">
+        <p>1、输入目标网站地址；2、点击 GO 按钮；3、四设备同步预览。注意：部分网站因安全限制可能无法加载</p>
+    </div>
+    <form id="rwdform" action="" method="post">
+        <input type="text" placeholder="请输入网站地址" class="button1" value="www.937788.xyz" name="url">
+        <input class="button" type="submit" value="GO" name="submit">
+    </form>
+</section>
+
+<script>
+document.getElementById('rwdform').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    var url = document.querySelector('input[name="url"]').value.trim();
+
+    if (!url) return;
+
+    if (!url.match(/^https?:\/\//)) {
+        url = 'https://' + url;
+    }
+
+    document.getElementById('mobile').src = url;
+    document.getElementById('tablet').src = url;
+    document.getElementById('laptop').src = url;
+    document.getElementById('desktop').src = url;
+});
+</script>
+<style>
+      .beian-bar{width:100%;background:#CBCBCB;padding:12px 0;text-align:center;font-size:14px;line-height:1.6;border-top:1px solid #eee}
+      .beian-pc{display:flex;justify-content:center;align-items:center;gap:20px}
+      .beian-disclaimer{color:#e74c3c;white-space:nowrap}
+      .beian-icp{color:#333;text-decoration:none;white-space:nowrap}
+      .beian-gongan{display:inline-flex;align-items:center;gap:6px;color:#333;text-decoration:none;white-space:nowrap}
+      .beian-gongan img{width:16px;height:16px}
+      @media(max-width:768px){.beian-pc{display:none}.beian-mobile{display:flex;flex-direction:column;align-items:center;gap:6px}.beian-mobile a,.beian-mobile span{display:block;line-height:1.8}}
+      @media(min-width:769px){.beian-mobile{display:none}}
+    </style>
+    <div class="beian-bar">
+      <div class="beian-pc">
+        <span class="beian-disclaimer">本站内容仅供学习和交流，非商业用途</span>
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" class="beian-icp">浙ICP备2025187466号</a>
+        <a href="https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=33030402001483" target="_blank" rel="noopener noreferrer" class="beian-gongan">
+          <img src="https://www.937788.xyz/gonganbeian.png" alt="公安备案" onerror="this.style.display='none'">
+          浙公网安备33030402001483号
+        </a>
+      </div>
+      <div class="beian-mobile">
+        <span class="beian-disclaimer">本站内容仅供学习和交流，非商业用途</span>
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" class="beian-icp">浙ICP备2025187466号</a>
+        <a href="https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=33030402001483" target="_blank" rel="noopener noreferrer" class="beian-gongan">
+          <img src="https://www.937788.xyz/gonganbeian.png" alt="公安备案" onerror="this.style.display='none'">
+          浙公网安备33030402001483号
+        </a>
+      </div>
+    </div>
+
+  </body>
+</html>
